@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anniversary Special</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      background-color: #fce4ec;
+      background-image: radial-gradient(#f8bbd0 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #4a4a4a;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d81b60;
+      background: #f8bbd0;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    h1, h2 {
+      color: #880e4f;
+      margin-bottom: 15px;
+      font-weight: normal;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .date-display {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #d81b60;
+      margin: 25px 0;
+      letter-spacing: 1px;
+    }
+
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #c2185b;
+    }
+
+    /* Page Visibility */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Page 1: Keypad */
+    .pin-display {
+      letter-spacing: 6px;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      min-height: 30px;
+      color: #d81b60;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .keypad button {
+      background: #f8bbd0;
+      color: #880e4f;
+      font-size: 1.2rem;
+      padding: 15px;
+      border-radius: 50%;
+      margin-top: 0;
+    }
+
+    .keypad button:hover {
+      background: #f48fb1;
+    }
+
+    /* Page 4: Envelope Interactive */
+    .envelope {
+      width: 140px;
+      height: 90px;
+      background: #f8bbd0;
+      margin: 30px auto;
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope::after {
+      content: '♥';
+      color: #d81b60;
+      font-size: 1.8rem;
+    }
+
+    /* Page 5: Letter Icon Header */
+    .avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #fce4ec;
+      border: 2px solid #f8bbd0;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 4px 10px rgba(216, 27, 96, 0.15);
+    }
+
+    .letter-body {
+      text-align: left;
+      font-size: 0.88rem;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    /* Page 6: Player */
+    .album-art {
+      width: 150px;
+      height: 150px;
+      background: #222;
+      border-radius: 12px;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* Page 7: Animated Flower Reveal */
+    .flower-box {
+      font-size: 4rem;
+      margin: 20px 0;
+      animation: popIn 1s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- PAGE 1: SECRET CODE -->
+    <div id="page1" class="page active">
+      <span class="badge">Exclusively for You</span>
+      <h2>Unlock Your Secret Code Here</h2>
+      <p style="font-size:0.8rem; color:#888;">You know the answer, sweetheart.</p>
+      <div id="pin-display" class="pin-display">* * * * * * * *</div>
+      <div class="keypad">
+        <button onclick="pressKey('1')">1</button>
+        <button onclick="pressKey('2')">2</button>
+        <button onclick="pressKey('3')">3</button>
+        <button onclick="pressKey('4')">4</button>
+        <button onclick="pressKey('5')">5</button>
+        <button onclick="pressKey('6')">6</button>
+        <button onclick="pressKey('7')">7</button>
+        <button onclick="pressKey('8')">8</button>
+        <button onclick="pressKey('9')">9</button>
+        <button onclick="clearPin()">Clear</button>
+        <button onclick="pressKey('0')">0</button>
+        <button onclick="checkPin()">✓</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: INTRO & DATE DISPLAY -->
+    <div id="page2" class="page">
+      <span class="badge">Anniversary</span>
+      <h2>There is something I want to share with you</h2>
+      <p>Thank you for being here with me. Read this app because every single word comes from the deepest, most honest place inside my heart.</p>
+      
+      <div class="date-display">August 14, 2026</div>
+
+      <button onclick="goToPage('page3')">Read My Love →</button>
+    </div>
+
+    <!-- PAGE 3: HAPPY ANNIVERSARY CARD -->
+    <div id="page3" class="page">
+      <span class="badge">Happy Anniversary</span>
+      <h2>Happy Anniversary, My Love</h2>
+      <p>Every single second spent apart with you feels like a tiny piece of heaven. Thank you for coming into my life and becoming my most beautiful reality.</p>
+      <button onclick="goToPage('page4')">Open My Letter →</button>
+    </div>
+
+    <!-- PAGE 4: ENVELOPE -->
+    <div id="page4" class="page">
+      <h2>A sweet message awaits you ✨</h2>
+      <div class="envelope" onclick="goToPage('page5')"></div>
+      <p style="font-size:0.75rem; color:#888;">TAP THE ENVELOPE TO OPEN IT</p>
+    </div>
+
+    <!-- PAGE 5: LOVE LETTER -->
+    <div id="page5" class="page">
+      <div class="avatar">👑</div>
+      <h2>To the one who holds my heart 💜</h2>
+      <div class="letter-body">
+        <p>These hidden thoughts have been safely kept in the corners of my soul, patiently waiting for the perfect day to finally find their voice. So I write this down completely raw — for you, my constant anchor.</p>
+        <p>There is a cosmic magic in the simple way you wander through my ordinary days — your soft laughter, your genuine care, and the precious host you make me feel whole. You are my home.</p>
+        <p>Thank you for beautifully walking down this winding path alongside me. Through all our yesterday's and late night's tomorrow's — I only wish to keep writing our love story, forever with you.</p>
+      </div>
+      <button onclick="goToPage('page6')">Listen to Our Song →</button>
+    </div>
+
+    <!-- PAGE 6: MUSIC PLAYER -->
+    <div id="page6" class="page">
+      <div class="album-art">Marry Me</div>
+      <h2>Marry Me</h2>
+      <p style="font-size:0.8rem; margin-bottom:10px;">Jason Derulo</p>
+      <p style="font-size:0.85rem; font-style: italic; color:#777;">"This melody always pulls my heart straight back to us."</p>
+      <button onclick="goToPage('page7')">I have one last thing for you →</button>
+    </div>
+
+    <!-- PAGE 7: FINAL FLOWER REVEAL -->
+    <div id="page7" class="page">
+      <h1 style="font-size: 2rem; color: #d81b60;">I LOVE U</h1>
+      <div class="flower-box">🌸🌸🌸</div>
+      <p>Thank you for walking this path with me.</p>
+      <button onclick="goToPage('page1')">Replay ↺</button>
+    </div>
+
+  </div>
+
+  <script>
+    const CORRECT_PIN = '08142023';
+    let currentPin = '';
+
+    function pressKey(num) {
+      if (currentPin.length < 8) {
+        currentPin += num;
+        updatePinDisplay();
+      }
+    }
+
+    function clearPin() {
+      currentPin = '';
+      updatePinDisplay();
+    }
+
+    function updatePinDisplay() {
+      let display = '';
+      for (let i = 0; i < 8; i++) {
+        display += i < currentPin.length ? '• ' : '* ';
+      }
+      document.getElementById('pin-display').innerText = display;
+    }
+
+    function checkPin() {
+      if (currentPin === CORRECT_PIN) {
+        clearPin();
+        goToPage('page2');
+      } else {
+        alert('Incorrect passcode! Please try again.');
+        clearPin();
+      }
+    }
+
+    function goToPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
